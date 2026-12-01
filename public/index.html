@@ -133,7 +133,7 @@ function certificate(r) {
     <div class="cert"><div class="eye">WATCHPOST ACADEMY</div><h1>Certificate of Completion</h1><p>This certifies that</p>
     <div class="nm">${esc(c.name)}</div>${c.company ? `<p>of ${esc(c.company)}</p>` : ""}
     <p>has passed the course and exam for</p><h2 style="font:600 24px Georgia,serif">${esc(c.course)}</h2><p>Score: ${r.score}%</p>
-    <div class="meta">Issued ${esc(d)}<div class="num">${esc(c.number)}</div>Check this certificate at watchpostacademy.netlify.app/verify.html</div></div>`;
+    <div class="meta">Issued ${esc(d)}<div class="num">${esc(c.number)}</div>Check this certificate at ${esc(location.host)}/verify.html</div></div>`;
   window.scrollTo(0, 0);
 }
 start();
