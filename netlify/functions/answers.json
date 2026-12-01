@@ -1,0 +1,60 @@
+{
+ "operator": {
+  "pass_pct": 80,
+  "code": "OP",
+  "title": "Watchpost Certified Operator",
+  "answers": [
+   2,
+   1,
+   2,
+   1,
+   1,
+   2,
+   1,
+   1,
+   2,
+   2,
+   1,
+   0,
+   1,
+   1,
+   1
+  ]
+ },
+ "supervisor": {
+  "pass_pct": 80,
+  "code": "SV",
+  "title": "Watchpost Certified Supervisor",
+  "answers": [
+   1,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   1
+  ]
+ },
+ "admin": {
+  "pass_pct": 80,
+  "code": "AD",
+  "title": "Watchpost Certified Administrator and Installer",
+  "answers": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   0,
+   1,
+   1,
+   1,
+   1
+  ]
+ }
+}

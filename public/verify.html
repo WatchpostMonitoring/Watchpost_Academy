@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Verify a certificate – Watchpost Academy</title>
+<style>
+ body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 30% 20%,#1c3156,#0d1726 60%);font:16px/1.55 "Segoe UI",system-ui,Arial,sans-serif;color:#1b2330}
+ .card{background:#fff;border-radius:14px;padding:30px 26px;max-width:460px;width:100%}
+ h1{font-size:22px;margin:0 0 6px} label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+ input{font:inherit;padding:10px 12px;border:1px solid #c9d2df;border-radius:8px;width:100%}
+ button{margin-top:16px;background:#1f6feb;color:#fff;border:0;border-radius:8px;padding:12px;font:inherit;font-weight:600;width:100%;cursor:pointer}
+ .res{margin-top:16px;padding:12px;border-radius:8px;display:none} .ok{background:#dcf5e7;color:#14633b} .no{background:#fdecec;color:#8f1d1d}
+</style></head><body><div class="card">
+<h1>Verify a certificate</h1><p style="color:#556">Enter the certificate number and the holder's name exactly as it appears on the certificate.</p>
+<label>Certificate number<input id="n" placeholder="WPA-OP-261201-AB12-CD34EF56"></label>
+<label>Holder's full name<input id="nm"></label>
+<button onclick="go()">Check</button><div id="r" class="res"></div>
+<p style="margin-top:16px"><a href="/">Back to Watchpost Academy</a></p></div>
+<script>
+async function go(){const r=document.getElementById("r");r.style.display="block";r.className="res";r.textContent="Checking...";
+ try{const j=await(await fetch("/api/verify?number="+encodeURIComponent(n.value)+"&name="+encodeURIComponent(nm.value))).json();
+  if(j.valid){r.className="res ok";r.textContent="Valid: "+j.name+" passed "+j.course+" on "+j.date+".";}
+  else{r.className="res no";r.textContent="Not valid. Check the number and the name, spelled exactly as on the certificate.";}}
+ catch(e){r.className="res no";r.textContent="Could not check right now. Try again.";}}
+</script></body></html>

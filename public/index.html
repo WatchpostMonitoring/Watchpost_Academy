@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Watchpost Academy</title>
+<meta name="description" content="Free online training and certificates for Watchpost control room software." />
+<style>
+  :root { --navy:#0d1726; --blue:#1f6feb; --bg:#f3f5f9; --line:#dde3ec; --text:#1b2330; --muted:#6b778a; --green:#1a7f4b; --red:#c42b2b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; }
+  a { color:var(--blue); }
+  header { background:var(--navy); color:#fff; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; }
+  header a { color:#b9c6da; text-decoration:none; margin-left:16px; }
+  header .logo { color:#fff; font-size:19px; margin:0; } header .logo b { color:#4da3ff; font-weight:600; }
+  .hero { background:radial-gradient(circle at 25% 0%, #1c3156, var(--navy) 70%); color:#fff; text-align:center; padding:34px 20px 64px; }
+  .hero h1 { margin:0 0 6px; font-size:28px; } .hero p { margin:0; color:#b9c6da; }
+  .wrap { max-width:820px; margin:-44px auto 40px; padding:0 16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:16px; }
+  h2 { margin:0 0 10px; font-size:20px; } h3 { margin:0 0 8px; }
+  .courses { display:grid; gap:14px; }
+  .course { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+  .course p { margin:4px 0 0; color:var(--muted); font-size:14px; }
+  button, .btn { background:var(--blue); color:#fff; border:0; border-radius:8px; padding:11px 20px; font:inherit; font-weight:600; cursor:pointer; text-decoration:none; display:inline-block; }
+  button.alt { background:#e8eef8; color:#1a4b94; }
+  button:disabled { opacity:.55; cursor:default; }
+  .bar { height:8px; background:#e6ebf3; border-radius:99px; overflow:hidden; margin:10px 0 18px; } .bar i { display:block; height:100%; background:var(--blue); }
+  .lesson p { margin:0 0 12px; }
+  .nav { display:flex; justify-content:space-between; gap:10px; margin-top:18px; flex-wrap:wrap; }
+  .q { border-top:1px solid var(--line); padding:16px 0; } .q:first-of-type { border-top:0; }
+  .q label { display:block; padding:8px 12px; margin:6px 0; border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+  .q label:has(input:checked) { border-color:var(--blue); background:#eef4ff; }
+  .q.bad { background:#fdecec; border-radius:8px; padding:16px 12px; }
+  input[type=text], input[type=email] { font:inherit; padding:10px 12px; border:1px solid #c9d2df; border-radius:8px; width:100%; }
+  .field { display:flex; flex-direction:column; gap:4px; margin-bottom:12px; font-weight:600; font-size:14px; }
+  .note { background:#e9f2ff; color:#1a4b94; border:1px solid #c4dbff; border-radius:8px; padding:10px 12px; margin:0 0 14px; font-size:14px; }
+  .err { background:#fdecec; color:#8f1d1d; border:1px solid #f3c2c2; border-radius:8px; padding:10px 12px; margin:10px 0; }
+  .hidden { display:none !important; }
+  .cert { background:#fff; border:10px double #1f3a63; padding:44px 30px; text-align:center; margin:0 auto 16px; max-width:760px; }
+  .cert .eye { color:#1f6feb; font-weight:700; letter-spacing:.2em; font-size:13px; }
+  .cert h1 { font:600 34px Georgia,serif; margin:14px 0 4px; } .cert .nm { font:italic 600 34px Georgia,serif; margin:18px 0 6px; border-bottom:1px solid #999; display:inline-block; padding:0 26px 4px; }
+  .cert .meta { color:#555; font-size:14px; margin-top:22px; } .cert .num { font:700 16px Consolas,monospace; margin-top:6px; }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:6px 20px 30px; }
+  @media print { header, .hero, .noprint, footer { display:none !important; } body { background:#fff; } .wrap { margin:0; max-width:none; padding:0; } .card { border:0; padding:0; } }
+</style>
+</head>
+<body>
+<header><span class="logo">Watchpost <b>Academy</b></span><nav><a href="/">Courses</a><a href="/verify.html">Verify a certificate</a><a href="https://watchpostsupport.netlify.app">Support</a></nav></header>
+<section class="hero"><h1>Learn Watchpost. Get certified.</h1><p>Free short courses for operators, supervisors and administrators.</p></section>
+<main class="wrap" id="app"></main>
+<footer>Watchpost · Control room software · <a href="mailto:watchpost.monitoring@gmail.com">watchpost.monitoring@gmail.com</a></footer>
+
+<form name="academy-completion" data-netlify="true" netlify-honeypot="website" hidden>
+  <input name="form-name" value="academy-completion" /><input name="website" />
+  <input name="name" /><input name="company" /><input name="email" /><input name="course" /><input name="score" /><input name="certificate_number" />
+</form>
+
+<script>
+const app = document.getElementById("app");
+let data = null, course = null, mod = 0, les = 0, answers = [];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const save = (k, v) => { try { localStorage.setItem("wpa_" + k, JSON.stringify(v)); } catch (e) {} };
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem("wpa_" + k)) ?? d; } catch (e) { return d; } };
+
+async function start() { data = await (await fetch("/courses.json")).json(); home(); }
+
+function home() {
+  course = null;
+  app.innerHTML = `<div class="card"><h2>Choose a course</h2><div class="courses">` + data.courses.map((c) =>
+    `<div class="course"><div><h3>${esc(c.title)}</h3><p>${esc(c.blurb)}<br>${c.modules.length} modules · ${c.questions.length}-question exam · pass mark ${c.pass_pct}%</p></div>
+     <button onclick="openCourse('${c.id}')">${load("progress_" + c.id, null) ? "Continue" : "Start"}</button></div>`).join("") +
+    `</div></div><div class="card"><h2>How it works</h2><p>Read the short lessons, then take the exam. If you pass you get a certificate with a number anyone can check on the <a href="/verify.html">verify page</a>. You can retake the exam as often as you like.</p></div>`;
+}
+
+function openCourse(id) {
+  course = data.courses.find((c) => c.id === id);
+  const p = load("progress_" + id, { mod: 0, les: 0 }); mod = p.mod; les = p.les; answers = [];
+  lesson();
+}
+function totalLessons() { return course.modules.reduce((n, m) => n + m.lessons.length, 0); }
+function doneLessons() { let n = 0; for (let i = 0; i < mod; i++) n += course.modules[i].lessons.length; return n + les; }
+
+function lesson() {
+  const m = course.modules[mod], l = m.lessons[les];
+  const pct = Math.round((doneLessons() / totalLessons()) * 100);
+  save("progress_" + course.id, { mod, les });
+  app.innerHTML = `<div class="card lesson"><p class="noprint" style="margin:0"><a href="#" onclick="home();return false">&larr; All courses</a></p>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <p style="color:var(--muted);margin:0 0 4px">${esc(course.short)} · ${esc(m.title)}</p><h2>${esc(l.title)}</h2>${l.body}
+    <div class="nav"><button class="alt" onclick="back()" ${mod === 0 && les === 0 ? "disabled" : ""}>Back</button><button onclick="next()">${isLast() ? "Go to the exam" : "Next"}</button></div></div>`;
+  window.scrollTo(0, 0);
+}
+const isLast = () => mod === course.modules.length - 1 && les === course.modules[mod].lessons.length - 1;
+function next() { if (isLast()) return exam(); if (les < course.modules[mod].lessons.length - 1) les++; else { mod++; les = 0; } lesson(); }
+function back() { if (les > 0) les--; else if (mod > 0) { mod--; les = course.modules[mod].lessons.length - 1; } lesson(); }
+
+function exam(wrong = [], msg = "") {
+  app.innerHTML = `<div class="card"><h2>${esc(course.short)} exam</h2>
+    <p class="note">${course.questions.length} questions. You need ${course.pass_pct}% to pass. Answer every question.</p>${msg}<div id="qs">` +
+    course.questions.map((q, i) => `<div class="q ${wrong.includes(i) ? "bad" : ""}"><b>${i + 1}. ${esc(q.q)}</b>` +
+      q.options.map((o, j) => `<label><input type="radio" name="q${i}" value="${j}" ${answers[i] === j ? "checked" : ""} onchange="answers[${i}]=${j}"> ${esc(o)}</label>`).join("") + `</div>`).join("") +
+    `</div><h3 style="margin-top:20px">Your details (for the certificate)</h3>
+    <label class="field">Full name<input type="text" id="nm" autocomplete="name" value="${esc(load("me", {}).name || "")}"></label>
+    <label class="field">Company<input type="text" id="co" autocomplete="organization" value="${esc(load("me", {}).company || "")}"></label>
+    <label class="field">Email<input type="email" id="em" autocomplete="email" value="${esc(load("me", {}).email || "")}"></label>
+    <div id="err" class="err hidden"></div>
+    <div class="nav"><button class="alt" onclick="lesson()">Back to lessons</button><button id="sub" onclick="submit()">Submit exam</button></div></div>`;
+  window.scrollTo(0, 0);
+}
+
+async function submit() {
+  const err = document.getElementById("err"); err.classList.add("hidden");
+  const name = document.getElementById("nm").value.trim(), company = document.getElementById("co").value.trim(), email = document.getElementById("em").value.trim();
+  if (course.questions.some((_, i) => answers[i] === undefined)) { err.textContent = "Please answer every question."; err.classList.remove("hidden"); return; }
+  if (!name || !email) { err.textContent = "Please enter your name and email."; err.classList.remove("hidden"); return; }
+  save("me", { name, company, email });
+  const btn = document.getElementById("sub"); btn.disabled = true; btn.textContent = "Marking...";
+  try {
+    const res = await fetch("/api/grade", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ course: course.id, name, company, answers }) });
+    const r = await res.json();
+    if (!res.ok) throw new Error(r.error || "Something went wrong");
+    if (!r.passed) { exam(r.wrong, `<div class="err"><b>Not yet: you scored ${r.score}%.</b> The questions to look at again are highlighted. Review the lessons and try again.</div>`); return; }
+    fetch("/", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ "form-name": "academy-completion", name, company, email, course: course.title, score: r.score, certificate_number: r.certificate.number }).toString() }).catch(() => {});
+    certificate(r);
+  } catch (e) { err.textContent = e.message; err.classList.remove("hidden"); btn.disabled = false; btn.textContent = "Submit exam"; }
+}
+
+function certificate(r) {
+  const c = r.certificate;
+  const d = new Date(c.date + "T00:00:00").toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" });
+  app.innerHTML = `<div class="card noprint"><h2>Well done, you passed with ${r.score}%</h2><p>Your certificate is below. Press <b>Print</b> and choose <b>Save as PDF</b> to keep a copy.</p>
+    <button onclick="window.print()">Print / Save as PDF</button> <button class="alt" onclick="home()">Back to courses</button></div>
+    <div class="cert"><div class="eye">WATCHPOST ACADEMY</div><h1>Certificate of Completion</h1><p>This certifies that</p>
+    <div class="nm">${esc(c.name)}</div>${c.company ? `<p>of ${esc(c.company)}</p>` : ""}
+    <p>has passed the course and exam for</p><h2 style="font:600 24px Georgia,serif">${esc(c.course)}</h2><p>Score: ${r.score}%</p>
+    <div class="meta">Issued ${esc(d)}<div class="num">${esc(c.number)}</div>Check this certificate at watchpostacademy.netlify.app/verify.html</div></div>`;
+  window.scrollTo(0, 0);
+}
+start();
+</script>
+</body>
+</html>

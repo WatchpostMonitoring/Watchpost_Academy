@@ -1,0 +1,620 @@
+{
+ "courses": [
+  {
+   "id": "operator",
+   "code": "OP",
+   "title": "Watchpost Certified Operator",
+   "short": "Operator",
+   "blurb": "For control-room operators who log incidents and run the shift.",
+   "pass_pct": 80,
+   "modules": [
+    {
+     "title": "1. What Watchpost is",
+     "lessons": [
+      {
+       "title": "The idea",
+       "body": "<p>Watchpost is control-room software for security companies. It holds a clear, searchable record of everything your control room does: incidents, notes, calls, patrols and handovers.</p><p><b>Nothing is automatic.</b> Watchpost does not receive alarms by itself. It only holds what operators log. The quality of the record is the quality of your logging.</p>"
+      },
+      {
+       "title": "The two main screens",
+       "body": "<p>The <b>Book</b> (Occurrence Book) is the running record of the shift. The <b>Incidents</b> screen shows incidents that are open or need action. You will move between them all shift.</p><p>On the left is a rail of tools. Your account menu (your initials, bottom left) holds the rest: search, history, shift briefing, to-do and settings. Your administrator decides which tools you see, so your menu may be shorter than someone else's.</p>"
+      }
+     ]
+    },
+    {
+     "title": "2. Logging an incident well",
+     "lessons": [
+      {
+       "title": "Start the record",
+       "body": "<p>Press <b>+ Log incident</b>, choose the correct site, and fill in what you know now. Log it as soon as it happens, even if details are missing. You can add notes as more becomes known.</p>"
+      },
+      {
+       "title": "Write facts, not opinions",
+       "body": "<p>Good notes answer: who, what, where, when. Use the real time. Write what was seen or said, for example <i>\"Caller reports the north gate is open and unattended\"</i>, not <i>\"the guard is useless\"</i>.</p><p>Record every call you make and every person you speak to, with the time. Add photos where the incident allows it. If a response vehicle or guard is sent, log the dispatch.</p>"
+      },
+      {
+       "title": "Watch for warnings",
+       "body": "<p>If a name, plate or description on the <b>Watch list</b> appears in what you type, Watchpost tells you. It is a prompt to check, not a decision. Follow your company procedure.</p>"
+      }
+     ]
+    },
+    {
+     "title": "3. Working an incident to the end",
+     "lessons": [
+      {
+       "title": "Keep it current",
+       "body": "<p>Add a note each time something changes. Someone taking over, or an auditor reading it later, must be able to follow the story from the notes alone.</p><p>Use the incident's <b>contacts</b> to record who you phoned and the result. Use <b>tasks</b> or your to-do for follow-ups so they are not forgotten.</p>"
+      },
+      {
+       "title": "Closing",
+       "body": "<p>Close an incident only when the work is finished and the notes say how it ended. If the situation is serious or unresolved, tell your supervisor. Escalation exists so the right person sees it in time.</p>"
+      }
+     ]
+    },
+    {
+     "title": "4. Site information",
+     "lessons": [
+      {
+       "title": "What is stored per site",
+       "body": "<p>Each site has <b>site info</b> (details, contacts and notes), <b>standing orders</b> (what to do and who to call), <b>zones</b>, <b>photos</b>, a <b>map</b>, and <b>keys and codes</b>.</p><p>Read the standing orders before you act on an unfamiliar site. Use tap-to-call where it is offered so you do not mis-dial.</p>"
+      },
+      {
+       "title": "Keeping it right",
+       "body": "<p>Use <b>Confirm contacts</b> when you have checked that a contact is still correct. If something is out of date, tell your supervisor or admin. Never share keys and codes outside the control room.</p>"
+      }
+     ]
+    },
+    {
+     "title": "5. Patrols, shift and handover",
+     "lessons": [
+      {
+       "title": "Patrols",
+       "body": "<p>When a patrol falls due, a pop-up appears. Acknowledge it when it has been done, or skip it with a reason if it cannot be. Patrol records can be reported on, so do not dismiss them without acting.</p>"
+      },
+      {
+       "title": "Your shift",
+       "body": "<p>Read the <b>Shift briefing</b> and the previous operator's <b>handover</b> when you start. Use <b>My to-do</b> for jobs to finish, and <b>My notes</b> for private reminders that only you can read.</p><p>Before you leave, make sure open incidents are up to date so the next operator can continue without asking you.</p>"
+      }
+     ]
+    },
+    {
+     "title": "6. Finding things and good habits",
+     "lessons": [
+      {
+       "title": "Finding information",
+       "body": "<b>Find anything</b> and <b>Search incidents</b> look across what has been logged. <b>Incident history</b> shows closed incidents. <b>Ask the book</b> answers questions from the record."
+      },
+      {
+       "title": "Good habits",
+       "body": "<p>Watch the connection light at the top. Green means the main PC is connected. If it shows <b>Reconnecting</b> for more than a few seconds, tell your supervisor.</p><p>Never share your password. Sign out when you leave. If something goes wrong, use <b>Report a problem</b> in the account menu so support receives the details.</p>"
+      }
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "q": "Does Watchpost receive alarms automatically?",
+     "options": [
+      "Yes, from all alarm panels",
+      "Only during the night",
+      "No, it only holds what operators log",
+      "Only for client vehicles"
+     ]
+    },
+    {
+     "q": "When should you start an incident record?",
+     "options": [
+      "At the end of the shift",
+      "As soon as it happens, even with details missing",
+      "Only when a supervisor tells you to",
+      "After you have solved it"
+     ]
+    },
+    {
+     "q": "Which note is best?",
+     "options": [
+      "The guard is useless",
+      "Probably a false alarm",
+      "Caller reports north gate open and unattended, 02:14",
+      "Nothing happening"
+     ]
+    },
+    {
+     "q": "What should you record about calls you make?",
+     "options": [
+      "Nothing, the phone company does that",
+      "Who you spoke to, the time and the result",
+      "Only calls that failed",
+      "Only calls to the police"
+     ]
+    },
+    {
+     "q": "A Watch list warning appears. What does it mean?",
+     "options": [
+      "The incident must be closed",
+      "A name, plate or description to check, then follow company procedure",
+      "The person is guilty",
+      "The system is offline"
+     ]
+    },
+    {
+     "q": "When is it right to close an incident?",
+     "options": [
+      "When the shift ends",
+      "When the caller hangs up",
+      "When the work is finished and the notes say how it ended",
+      "As soon as a vehicle is sent"
+     ]
+    },
+    {
+     "q": "What is a standing order?",
+     "options": [
+      "A private note only you can see",
+      "What to do and who to call at that site",
+      "A patrol schedule",
+      "A user's password"
+     ]
+    },
+    {
+     "q": "What should you do before acting on an unfamiliar site?",
+     "options": [
+      "Guess from the site name",
+      "Read its standing orders and site info",
+      "Wait for a supervisor",
+      "Close the incident"
+     ]
+    },
+    {
+     "q": "A patrol pop-up appears and the patrol cannot be done. What should you do?",
+     "options": [
+      "Ignore it",
+      "Close the program",
+      "Skip it with a reason",
+      "Delete the patrol"
+     ]
+    },
+    {
+     "q": "Who can read your personal notes pad?",
+     "options": [
+      "Everyone on shift",
+      "Your supervisor",
+      "Only you",
+      "The client"
+     ]
+    },
+    {
+     "q": "What should you read at the start of a shift?",
+     "options": [
+      "Only the news",
+      "The shift briefing and the previous handover",
+      "Nothing, start logging",
+      "The licence"
+     ]
+    },
+    {
+     "q": "Where do you find closed incidents?",
+     "options": [
+      "Incident history",
+      "Notices",
+      "Patrols",
+      "Keys and codes"
+     ]
+    },
+    {
+     "q": "The connection light shows Reconnecting for a long time. What should you do?",
+     "options": [
+      "Keep working silently",
+      "Tell your supervisor",
+      "Delete the incident",
+      "Share your password"
+     ]
+    },
+    {
+     "q": "What should you do with keys and codes shown for a site?",
+     "options": [
+      "Share them with the client by phone",
+      "Keep them inside the control room",
+      "Post them in chat",
+      "Write them on the wall"
+     ]
+    },
+    {
+     "q": "Something goes wrong in the program. What helps support most?",
+     "options": [
+      "Restart and say nothing",
+      "Use Report a problem in the account menu",
+      "Uninstall it",
+      "Ask a friend"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "supervisor",
+   "code": "SV",
+   "title": "Watchpost Certified Supervisor",
+   "short": "Supervisor",
+   "blurb": "For shift leaders and supervisors who review the work and run the team.",
+   "pass_pct": 80,
+   "modules": [
+    {
+     "title": "1. The supervisor role",
+     "lessons": [
+      {
+       "title": "What changes",
+       "body": "<p>Supervisors see everything operators see and more. Items an administrator switches off for operators never switch off for you. You are the person operators turn to, so know the operator course well first.</p>"
+      },
+      {
+       "title": "Your responsibilities",
+       "body": "<p>Make sure incidents are logged correctly, patrols are done, handovers are read, and serious incidents get the right attention quickly.</p>"
+      }
+     ]
+    },
+    {
+     "title": "2. The Team screen",
+     "lessons": [
+      {
+       "title": "What it is",
+       "body": "<p>The <b>Team screen</b> (a licensed add-on) gives supervisors the team board, approvals, staffing, renewals and reports in one place.</p>"
+      },
+      {
+       "title": "Using it",
+       "body": "<p>Use the board to see who is on shift and what is open. Approve or return requests promptly. Check staffing against the roster. Watch renewal dates so nothing lapses.</p>"
+      }
+     ]
+    },
+    {
+     "title": "3. Checking record quality",
+     "lessons": [
+      {
+       "title": "What good looks like",
+       "body": "<p>A good record has the right site, a clear time line, every call logged, a sensible severity, and a closing note. Review a sample of closed incidents each week.</p>"
+      },
+      {
+       "title": "Giving feedback",
+       "body": "<p>Praise good notes by name. Correct problems privately and early, with a real example. Use practice and feedback tools to train new operators.</p>"
+      }
+     ]
+    },
+    {
+     "title": "4. Patrols and handover",
+     "lessons": [
+      {
+       "title": "Patrol compliance",
+       "body": "<p>Patrols that are skipped or late show in the patrol compliance report. Ask why. A pattern means a site or schedule needs fixing, not just an operator.</p>"
+      },
+      {
+       "title": "Handover",
+       "body": "<p>Make sure outgoing operators finish their notes and incoming operators read the briefing. Open incidents must have an owner when the shift changes.</p>"
+      }
+     ]
+    },
+    {
+     "title": "5. Serious incidents",
+     "lessons": [
+      {
+       "title": "Escalation",
+       "body": "<p>Incidents that stay open too long escalate so the right person sees them. When one reaches you, read the notes first, then act and add your own note.</p>"
+      },
+      {
+       "title": "Keeping control",
+       "body": "<p>Make sure only one person leads a serious incident, that every call and dispatch is logged, and that the client contact is told by the right person.</p>"
+      }
+     ]
+    },
+    {
+     "title": "6. Reports and clients",
+     "lessons": [
+      {
+       "title": "Reports",
+       "body": "<p>The reports add-on gives analytics, PDF reports and the dashboard. Check a report against the record before it goes to a client.</p>"
+      },
+      {
+       "title": "Client trust",
+       "body": "<p>Clients judge you on the clarity of your records. Never change a record to hide a mistake. Add a correcting note instead.</p>"
+      }
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "q": "Operator menu items are switched off by the admin. What about supervisors?",
+     "options": [
+      "They are switched off too",
+      "Supervisors are never affected",
+      "Only on night shift",
+      "Only for the Book"
+     ]
+    },
+    {
+     "q": "Which screen holds the team board, approvals and staffing?",
+     "options": [
+      "The Book",
+      "Radar",
+      "The Team screen",
+      "Patrols"
+     ]
+    },
+    {
+     "q": "What is the best way to give feedback on a poor record?",
+     "options": [
+      "Post it in chat",
+      "Correct privately and early with a real example",
+      "Ignore it",
+      "Delete the incident"
+     ]
+    },
+    {
+     "q": "A patrol keeps being skipped at one site. What does a pattern suggest?",
+     "options": [
+      "The operator is always careless",
+      "The site or schedule may need fixing",
+      "Patrols are not needed",
+      "The program is broken"
+     ]
+    },
+    {
+     "q": "What must every open incident have at shift change?",
+     "options": [
+      "A new password",
+      "An owner",
+      "A photo",
+      "A client signature"
+     ]
+    },
+    {
+     "q": "An incident reaches you through escalation. What first?",
+     "options": [
+      "Close it",
+      "Read the notes, then act and add your own note",
+      "Forward it to the client",
+      "Wait"
+     ]
+    },
+    {
+     "q": "You find a mistake in an old record. What do you do?",
+     "options": [
+      "Edit the history to hide it",
+      "Add a correcting note",
+      "Delete it",
+      "Tell no one"
+     ]
+    },
+    {
+     "q": "What should you check before a report goes to a client?",
+     "options": [
+      "The colour",
+      "That it matches the record",
+      "The date format only",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "How often should you review a sample of closed incidents?",
+     "options": [
+      "Never",
+      "Every year",
+      "Regularly, for example weekly",
+      "Only after complaints"
+     ]
+    },
+    {
+     "q": "Who should lead a serious incident?",
+     "options": [
+      "Everyone together",
+      "One person, with all calls and dispatches logged",
+      "Whoever answers first",
+      "The client"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "admin",
+   "code": "AD",
+   "title": "Watchpost Certified Administrator and Installer",
+   "short": "Admin and installer",
+   "blurb": "For administrators, client IT staff and installers who set up and run Watchpost.",
+   "pass_pct": 80,
+   "modules": [
+    {
+     "title": "1. Kinds of computer",
+     "lessons": [
+      {
+       "title": "The four roles",
+       "body": "<p>A Watchpost install is one of: <b>Main PC</b> (holds the data and runs the control room), <b>Control-room PC</b> (a window onto the main PC), <b>Wall screen</b> (a display with nobody signed in) or <b>Server</b> (runs in the background without anyone logged in).</p>"
+      },
+      {
+       "title": "The window",
+       "body": "<p>Control-room computers use the Watchpost window, not a web browser. Phones use the secure phone address. The first time a computer starts it asks which role it should have.</p>"
+      }
+     ]
+    },
+    {
+     "title": "2. Installing the server edition",
+     "lessons": [
+      {
+       "title": "Install",
+       "body": "<p>Run the installer on the server computer and choose the server role. Watchpost sets itself up to start with Windows using a Windows scheduled task, so it keeps running when nobody is signed in.</p>"
+      },
+      {
+       "title": "Connecting computers",
+       "body": "<p>Each control-room PC finds the server on the network and asks you to confirm a security code once. Check the code matches before accepting. This stops a stranger's computer from joining.</p>"
+      }
+     ]
+    },
+    {
+     "title": "3. Updating",
+     "lessons": [
+      {
+       "title": "Updating the server",
+       "body": "<p>Install the update on the server. It stops, installs and starts again by itself. Do this outside busy hours.</p>"
+      },
+      {
+       "title": "Control-room PCs and wall screens",
+       "body": "<p>After the server is updated, control-room PCs and wall screens download the same signed update from it and install it. They only accept genuine, signed updates.</p>"
+      }
+     ]
+    },
+    {
+     "title": "4. Users and what they see",
+     "lessons": [
+      {
+       "title": "Users",
+       "body": "<p>Create a user for each person, with the right role. Deactivate people who leave. Never share logins.</p>"
+      },
+      {
+       "title": "Who sees what",
+       "body": "<p>Admins choose which menu items, screens and functions operators can use, with a preview. Switched-off items are hidden and also refused by the server. Supervisors and admins are not affected.</p>"
+      }
+     ]
+    },
+    {
+     "title": "5. Licence and add-ons",
+     "lessons": [
+      {
+       "title": "How licensing works",
+       "body": "<p>A licence names the add-ons the customer has paid for. Anything not listed stays off. To change add-ons, a new licence replaces the old one in Admin, About and licence. Nothing needs reinstalling.</p>"
+      }
+     ]
+    },
+    {
+     "title": "6. Backups and support",
+     "lessons": [
+      {
+       "title": "Backups",
+       "body": "<p>Keep backups of the data folder somewhere other than the server itself. Test restoring them. A backup that has never been restored is only a hope.</p>"
+      },
+      {
+       "title": "Getting help",
+       "body": "<p>Use <b>Report a problem</b> on a control-room PC. It saves a support file (version, recent log, record counts, no passwords) to attach to a ticket. The log is data\\logs\\app.log in the Watchpost data folder.</p>"
+      }
+     ]
+    },
+    {
+     "title": "7. When things look wrong",
+     "lessons": [
+      {
+       "title": "Reconnecting",
+       "body": "<p>A control-room PC that cannot reach the server shows <b>Reconnecting</b>. Check that the server is running, the network is up and the firewall allows Watchpost. A PC only switches to its own copy after a sustained outage.</p>"
+      },
+      {
+       "title": "Only one copy",
+       "body": "<p>Only one Watchpost may run per computer. A second start closes quietly. If a computer will not start, check the log before reinstalling.</p>"
+      }
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "q": "Which role keeps running when nobody is signed in to Windows?",
+     "options": [
+      "Control-room PC",
+      "Server",
+      "Wall screen",
+      "Phone"
+     ]
+    },
+    {
+     "q": "What do you do when a new PC shows a security code?",
+     "options": [
+      "Accept without looking",
+      "Check it matches before accepting",
+      "Skip the step",
+      "Email the code to everyone"
+     ]
+    },
+    {
+     "q": "How do control-room PCs update after the server is updated?",
+     "options": [
+      "Each must be reinstalled by hand",
+      "They download the signed update from the server",
+      "They never update",
+      "By email"
+     ]
+    },
+    {
+     "q": "What happens to a switched-off item for operators?",
+     "options": [
+      "Only hidden on screen",
+      "Hidden and refused by the server",
+      "Deleted from the database",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "A licence does not list an add-on. What happens?",
+     "options": [
+      "It is on",
+      "It stays off",
+      "It is on for 30 days",
+      "It is on for admins only"
+     ]
+    },
+    {
+     "q": "How do you change a customer's add-ons?",
+     "options": [
+      "Reinstall Watchpost",
+      "Issue a new licence that replaces the old one",
+      "Edit the database",
+      "Not possible"
+     ]
+    },
+    {
+     "q": "What does the support file from Report a problem exclude?",
+     "options": [
+      "The version",
+      "The recent log",
+      "Passwords and the database",
+      "Record counts"
+     ]
+    },
+    {
+     "q": "Where is the main log kept?",
+     "options": [
+      "data\\logs\\app.log in the data folder",
+      "The desktop",
+      "The recycle bin",
+      "In the browser"
+     ]
+    },
+    {
+     "q": "Why test restoring a backup?",
+     "options": [
+      "It is required by Windows",
+      "A backup never restored may not work",
+      "To delete old data",
+      "To update"
+     ]
+    },
+    {
+     "q": "What should you do when someone leaves the company?",
+     "options": [
+      "Share their login",
+      "Deactivate their user",
+      "Rename them",
+      "Nothing"
+     ]
+    },
+    {
+     "q": "Control-room PC shows Reconnecting. First checks?",
+     "options": [
+      "Reinstall Windows",
+      "Server running, network up, firewall allows Watchpost",
+      "Delete the data",
+      "Change the licence"
+     ]
+    },
+    {
+     "q": "Why can only one Watchpost run per computer?",
+     "options": [
+      "Licence rule",
+      "Two copies would fight over the same ports and database",
+      "Windows limit",
+      "Screen size"
+     ]
+    }
+   ]
+  }
+ ]
+}
