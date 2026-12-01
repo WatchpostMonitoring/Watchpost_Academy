@@ -1,6 +1,16 @@
+# Watchpost Academy has moved to https://www.watchpostmonitoring.co.za/academy
+# Everything here now forwards there.
 [build]
   publish = "public"
-  functions = "netlify/functions"
 
-[functions]
-  included_files = ["netlify/functions/answers.json"]
+[[redirects]]
+  from = "/verify.html"
+  to = "https://www.watchpostmonitoring.co.za/academy/verify.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "https://www.watchpostmonitoring.co.za/academy/"
+  status = 301
+  force = true
